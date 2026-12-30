@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+  <head>
+  <script src="shared/demo-data.js"></script>
+  <script src="shared/demo-store.js"></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>لوحة · تسجيل الدخول</title>
+    <link rel="stylesheet" href="brand/themes/lawha.css" />
+    <link rel="stylesheet" href="assets/app.css" />
+  </head>
+  <body>
+    <main class="login-wrap">
+      <form class="card login-card" id="login-form">
+        <div class="brand"><span class="mark">ل</span><span><strong>لوحة</strong><small>لوحة إدارة عربية</small></span></div>
+        <h1>تسجيل الدخول</h1>
+        <p>الحساب التجريبي: admin@lawha.dev</p>
+        <div class="field"><label for="email">البريد الإلكتروني</label><input class="input" id="email" type="email" dir="ltr" value="admin@lawha.dev" required /></div>
+        <div class="field"><label for="password">كلمة المرور</label><input class="input" id="password" type="password" dir="ltr" value="lawha123" required /></div>
+        <button class="btn btn--primary" type="submit">دخول</button>
+        <p class="small muted" id="error" hidden></p>
+      </form>
+    </main>
+    <script type="module">
+      const form = document.getElementById('login-form');
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const error = document.getElementById('error');
+        error.hidden = true;
+        await window.__DEMO_STORE__.request('/auth/login', { method: 'POST' });
+        location.href = 'index.html';
+      });
+    </script>
+  </body>
+</html>

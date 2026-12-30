@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة · ديمو الكيتات</title>
+  <link rel="stylesheet" href="html/brand/themes/lawha.css" />
+  <link rel="stylesheet" href="html/assets/css/app.css" />
+  <style>
+    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px; display: grid; gap: 20px; }
+    .wrap h1 { margin: 0; font-size: 26px; }
+    .wrap p { margin: 0; color: var(--muted); }
+    .cards { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card a { display: block; padding: 20px; }
+    .card strong { display: block; font-size: 17px; margin-bottom: 6px; }
+    .card span { color: var(--muted); font-size: 13px; }
+    .note { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div>
+      <h1>لوحة · ديمو</h1>
+      <p>نسختان من نفس اللوحة على نفس البيانات، من غير سيرفر. البيانات ٨٤٢ صنف و١٨٠ طلب، وأي تعديل بيتخزن في المتصفح ويفضل بعد الـreload.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><a href="html/index.html">
+        <strong>HTML / CSS / JS</strong>
+        <span>لوحة بدون أي مكتبة وبدون خطوة بناء. الرئيسية، المنتجات، الطلبات، الإعدادات.</span>
+      </a></div>
+      <div class="card"><a href="react/login.html">
+        <strong>React + Vite</strong>
+        <span>نفس الشاشات بـReact 19 وVite 6، نفس الثيمات ونفس السلوك.</span>
+      </a></div>
+    </div>
+    <p class="note">تسجيل الدخول في نسخة React بأي بريد وكلمة مرور، أو من صفحة الدخول مباشرة. لتجربة نظيفة من جديد، امسح localStorage للموقع.</p>
+  </main>
+</body>
+</html>

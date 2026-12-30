@@ -1,0 +1,18 @@
+/* Lawha theme: sky (default) */
+:root {
+  --primary-50:#F0F9FF; --primary-100:#E0F2FE; --primary-400:#38BDF8; --primary-500:#0EA5E9;
+  --primary-600:#0284C7; --primary-700:#0369A1; --primary-800:#075985;
+  --primary:var(--primary-700); --primary-hover:var(--primary-800); --primary-text:var(--primary-700);
+  --accent:#0EA5E9;
+  --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9; --border:#E2E8F0;
+  --text:#0F172A; --muted:#64748B;
+  --brand:var(--primary); --brand-soft:var(--primary-100);
+  --ok:#047857; --warn:#854D0E; --bad:#B91C1C; --ring:rgba(14,165,233,.35);
+}
+[data-theme="dark"] {
+  --primary:#0284C7; --primary-hover:#0369A1; --primary-text:#7DD3FC;
+  --bg:#0F172A; --surface:#1E293B; --surface-2:#0F172A; --border:#334155;
+  --text:#F1F5F9; --muted:#94A3B8;
+  --brand-soft:rgba(14,165,233,.16);
+  --ok:#6EE7B7; --warn:#FDE68A; --bad:#FCA5A5; --ring:rgba(14,165,233,.4);
+}

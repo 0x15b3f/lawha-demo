@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <script src="shared/demo-data.js"></script>
+  <script src="shared/demo-store.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة · تسجيل الدخول</title>
+  <link rel="stylesheet" href="brand/themes/lawha.css" id="theme-css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <main class="login-wrap">
+    <form class="card login-card" id="login-form">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">ل</span>
+        <span><strong>لوحة</strong><small id="tagline">لوحة إدارة عربية</small></span>
+      </div>
+      <h1 id="login-title">تسجيل الدخول</h1>
+      <p id="login-hint">ادخل ببيانات الحساب التجريبي: admin@lawha.dev</p>
+      <div class="field">
+        <label for="email">البريد الإلكتروني</label>
+        <input class="input" id="email" name="email" type="email" dir="ltr" value="admin@lawha.dev" required />
+      </div>
+      <div class="field">
+        <label for="password">كلمة المرور</label>
+        <input class="input" id="password" name="password" type="password" dir="ltr" value="lawha123" required />
+      </div>
+      <button class="btn btn--primary" type="submit" id="submit">دخول</button>
+      <p class="small muted" id="error" role="alert" hidden></p>
+    </form>
+  </main>
+  <script type="module">
+    import { api } from './assets/js/api.js';
+    const form = document.getElementById('login-form');
+    const error = document.getElementById('error');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      error.hidden = true;
+      try {
+        await api.login({ email: form.email.value.trim(), password: form.password.value });
+        location.href = 'app.html#/dashboard';
+      } catch (err) {
+        error.textContent = err.message;
+        error.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>

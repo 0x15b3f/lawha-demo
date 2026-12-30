@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <script src="shared/demo-data.js"></script>
+  <script src="shared/demo-store.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة</title>
+  <link rel="stylesheet" href="brand/themes/lawha.css" id="theme-css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">ل</span>
+        <span><strong data-i18n="brand">لوحة</strong><small data-i18n="tagline">لوحة إدارة عربية</small></span>
+      </div>
+      <button class="btn btn--sm nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav">☰</button>
+      <nav class="nav" id="nav">
+        <a href="#/dashboard" data-page="dashboard">▦ <span data-i18n="dashboard">الرئيسية</span></a>
+        <a href="#/products" data-page="products">▤ <span data-i18n="products">المنتجات</span></a>
+        <a href="#/orders" data-page="orders">▥ <span data-i18n="orders">الطلبات</span></a>
+        <a href="#/settings" data-page="settings">⚙ <span data-i18n="settings">الإعدادات</span></a>
+      </nav>
+      <div class="sidebar__foot">
+        <div id="user-line" class="small"></div>
+        <div class="small">HTML · CSS · JS</div>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div class="search"><input class="input" id="global-search" type="search" placeholder="ابحث" /></div>
+        <span class="spacer"></span>
+        <select class="input" id="locale-select" style="width:auto" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
+        <select class="input" id="theme-select" style="width:auto" aria-label="Theme">
+          <option value="lawha">سماوي</option>
+          <option value="emerald">زمردي</option>
+          <option value="violet">بنفسجي</option>
+          <option value="mono">رمادي</option>
+          <option value="midnight">ليلي</option>
+        </select>
+        <button class="btn btn--sm" id="mode-toggle" aria-pressed="false">☾</button>
+        <button class="btn btn--sm" id="logout" data-i18n="signout">خروج</button>
+      </header>
+      <main class="page" id="view"></main>
+    </div>
+  </div>
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
