@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>لوحة · دليل البدء</title>
+<style>
+  :root{--bg:#f6f7f9;--surface:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--primary:#2563eb;--primary-soft:#eff4ff;--code-bg:#0f172a;--code-text:#e2e8f0;--warn-bg:#fff8e6;--warn-border:#f0d38a;--warn-text:#7a5200}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;line-height:1.75}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 20px 64px}
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:38px;height:38px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:700}
+  .brand strong{display:block;font-size:17px}
+  .brand small{color:var(--muted);font-size:12px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+  .btn:hover{border-color:var(--primary);color:var(--primary)}
+  h1{font-size:26px;margin:0 0 6px}
+  h2{font-size:19px;margin:30px 0 10px}
+  h3{font-size:15px;margin:18px 0 6px}
+  p,li{font-size:14.5px}
+  .lead{color:var(--muted);margin:0 0 18px}
+  .note{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text);border-radius:12px;padding:12px 14px;font-size:14px;margin:0 0 20px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin:0 0 16px}
+  pre{background:var(--code-bg);color:var(--code-text);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.9;direction:ltr;text-align:left;margin:8px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  pre code{background:none;color:inherit;padding:0}
+  p code,li code,td code{background:var(--primary-soft);color:var(--primary);padding:1px 6px;border-radius:6px;font-size:12.5px;direction:ltr;display:inline-block}
+  ol,ul{margin:8px 0;padding:0;list-style:none}
+  li{margin:4px 0;position:relative;padding-inline-start:18px}
+  li::before{content:"•";position:absolute;inset-inline-start:0;color:var(--primary);font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:#f8fafc;font-weight:600;font-size:12.5px;color:var(--muted)}
+  tr:last-child td{border-bottom:0}
+  .table-wrap{overflow-x:auto;margin:10px 0 18px}
+  .table-wrap table{min-width:640px}
+  bdi{unicode-bidi:isolate}
+  [data-lang]{display:none}
+  html[lang="ar"] [data-lang="ar"],html[lang="en"] [data-lang="en"]{display:block}
+  html[lang="en"] body{font-family:"Segoe UI",system-ui,sans-serif}
+  footer{margin-top:34px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--border);padding-top:14px}
+  @media (max-width:520px){h1{font-size:22px}.wrap{padding:18px 14px 48px}pre{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="mark">ل</span><span><strong>لوحة</strong><small data-lang="ar">دليل البدء</small><small data-lang="en">Getting started</small></span></div>
+    <button class="btn" id="lang-toggle">English</button>
+  </header>
+
+  <div data-lang="ar">
+    <h1>ابدأ مشروع لوحة في ٤ خطوات</h1>
+    <p class="lead">السكافولدر بينشئ لك مشروع كامل من كيت جاهز: نفس الشاشات ونفس الـAPI ونفس الثيمات في كل فريموورك.</p>
+
+    <div class="note">الباكدج المنشورة على npm (<bdi>@0x15b3f/lawha-react</bdi>) فيها الكومبوننتس والثيمات بس، مفيهاش السكافولدر. السكافولدر لوحده اسمه <bdi>create-lawha-kit</bdi> وهو اللي بيستخدم في الأوامر تحت.</div>
+
+    <h2>المتطلبات</h2>
+    <ul>
+      <li>Node.js 18 أو أحدث (لكيت Next محتاج 22.5 أو أحدث). الأفضل 20 LTS أو 22 LTS.</li>
+      <li>npm 9 أو أحدث، بييجي مع Node.</li>
+      <li>لكيت Laravel بس: PHP 8.2+ وComposer.</li>
+    </ul>
+
+    <h2>الخطوات</h2>
+    <h3>١) افتح Terminal في الفولدر اللي عايز المشروع جوّه</h3>
+    <p>مش جوّه الريبو ومش جوّه مجلد فيه ملفات. أي فولدر فاضي أو فولدر فيه مشاريعك عادي.</p>
+    <pre><code>node -v
+npm -v</code></pre>
+
+    <h3>٢) اعمل المشروع</h3>
+    <pre><code>npx create-lawha-kit my-admin --framework=next-react --theme=both --locale=both</code></pre>
+    <p>الأمر بينشئ فولدر <code>my-admin</code> جنبك، وفيه الكيت كامل. لو عايز مكان تاني زوّد <code>--dir=PATH</code>.</p>
+
+    <h3>٣) ركّب الحزم</h3>
+    <pre><code>cd my-admin
+npm install</code></pre>
+
+    <h3>٤) جهّز البيانات وشغّل</h3>
+    <pre><code>npm run seed
+npm run dev</code></pre>
+    <p>افتح <code>http://localhost:3000</code>. حساب الدخول التجريبي: <code>admin@lawha.dev</code> وكلمة المرور <code>lawha123</code>.</p>
+
+    <h2>كل فريموورك بيشتغل إزاي</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>الفريموورك</th><th>القيمة في <code>--framework</code></th><th>المتطلبات</th><th>بعد السكافولد</th><th>المنفذ</th></tr></thead>
+        <tbody>
+          <tr><td>Next.js + React</td><td><code>next-react</code></td><td>Node 22.5+</td><td><code>npm install</code> ثم <code>npm run seed</code> ثم <code>npm run dev</code></td><td>3000</td></tr>
+          <tr><td>React + Vite</td><td><code>react-vite</code></td><td>Node 18+</td><td><code>npm install</code> ثم <code>node server.mjs</code> في تيرمنال، و<code>npm run dev</code> في تاني</td><td>5174</td></tr>
+          <tr><td>HTML / CSS / JS</td><td><code>html</code></td><td>Node 18+، بدون أي مكتبات</td><td><code>node server.mjs</code> مباشرة، مفيش build</td><td>4173</td></tr>
+          <tr><td>Laravel</td><td><code>laravel</code></td><td>PHP 8.2+ وComposer</td><td><code>composer install</code> ثم <code>cp .env.example .env</code> ثم <code>php artisan key:generate</code> ثم <code>php artisan migrate --seed</code> ثم <code>php artisan serve</code></td><td>8000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>الفلاجات</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>الفلاچ</th><th>القيم</th><th>الافتراضي</th></tr></thead>
+        <tbody>
+          <tr><td><code>--framework</code></td><td><code>next-react</code> · <code>react-vite</code> · <code>html</code> · <code>laravel</code></td><td><code>next-react</code></td></tr>
+          <tr><td><code>--theme</code></td><td>اسم ثيم واحد، أو <code>both</code> لكل الخمسة</td><td><code>both</code></td></tr>
+          <tr><td><code>--mode</code></td><td><code>light</code> · <code>dark</code> · <code>both</code></td><td><code>both</code></td></tr>
+          <tr><td><code>--locale</code></td><td><code>ar</code> · <code>en</code> · <code>both</code></td><td><code>both</code></td></tr>
+          <tr><td><code>--dir</code></td><td>مسار المشروع لو مش عايزه جنبك</td><td>اسم المشروع جنبك</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>الثيمات الخمسة: <code>lawha</code> · <code>emerald</code> · <code>violet</code> · <code>mono</code> · <code>midnight</code>. الوضع الفاتح والغامق منفصل عن الثيم.</p>
+
+    <h2>أمثلة</h2>
+    <pre><code># كيت HTML بدون أي مكتبات
+npx create-lawha-kit my-admin --framework=html
+
+# React + Vite بثيم واحد وإنجليزي
+npx create-lawha-kit my-admin --framework=react-vite --theme=lawha --locale=en
+
+# Laravel في مسار تاني
+npx create-lawha-kit backend --framework=laravel --dir="D:\projects\backend"</code></pre>
+
+    <h2>لو الأمر مش لاقي الباكدج</h2>
+    <p>لو <code>npx create-lawha-kit</code> رجّع خطأ إن الباكدج مش موجود، يبقى النسخة المنشورة لسه مش متاحة على npm. استخدم التاربال <code>create-lawha-kit-1.0.0.tgz</code> من نفس الفولدر:</p>
+    <pre><code>npm exec --yes --package=.\create-lawha-kit-1.0.0.tgz -- create-lawha-kit my-admin --framework=next-react --theme=both --locale=both</code></pre>
+  </div>
+
+  <div data-lang="en">
+    <h1>Start a Lawha project in 4 steps</h1>
+    <p class="lead">The scaffolder creates a full project from a ready kit: same screens, same API and same themes in every framework.</p>
+
+    <div class="note">The npm package <bdi>@0x15b3f/lawha-react</bdi> ships the components and themes only, not the scaffolder. The scaffolder is a separate package named <bdi>create-lawha-kit</bdi>, which is what the commands below use.</div>
+
+    <h2>Requirements</h2>
+    <ul>
+      <li>Node.js 18 or newer (the Next kit needs 22.5+). 20 LTS or 22 LTS recommended.</li>
+      <li>npm 9 or newer, which comes with Node.</li>
+      <li>Laravel kit only: PHP 8.2+ and Composer.</li>
+    </ul>
+
+    <h2>Steps</h2>
+    <h3>1) Open a terminal in the folder where the project should live</h3>
+    <pre><code>node -v
+npm -v</code></pre>
+
+    <h3>2) Create the project</h3>
+    <pre><code>npx create-lawha-kit my-admin --framework=next-react --theme=both --locale=both</code></pre>
+    <p>This creates <code>my-admin</code> next to you with the full kit. Add <code>--dir=PATH</code> to put it somewhere else.</p>
+
+    <h3>3) Install</h3>
+    <pre><code>cd my-admin
+npm install</code></pre>
+
+    <h3>4) Seed and run</h3>
+    <pre><code>npm run seed
+npm run dev</code></pre>
+    <p>Open <code>http://localhost:3000</code>. Demo account: <code>admin@lawha.dev</code> with password <code>lawha123</code>.</p>
+
+    <h2>How each framework runs</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Framework</th><th><code>--framework</code></th><th>Requirements</th><th>After scaffolding</th><th>Port</th></tr></thead>
+        <tbody>
+          <tr><td>Next.js + React</td><td><code>next-react</code></td><td>Node 22.5+</td><td><code>npm install</code>, <code>npm run seed</code>, <code>npm run dev</code></td><td>3000</td></tr>
+          <tr><td>React + Vite</td><td><code>react-vite</code></td><td>Node 18+</td><td><code>npm install</code>, then <code>node server.mjs</code> and <code>npm run dev</code> in two terminals</td><td>5174</td></tr>
+          <tr><td>HTML / CSS / JS</td><td><code>html</code></td><td>Node 18+, no libraries</td><td><code>node server.mjs</code>, no build step</td><td>4173</td></tr>
+          <tr><td>Laravel</td><td><code>laravel</code></td><td>PHP 8.2+ and Composer</td><td><code>composer install</code>, <code>cp .env.example .env</code>, <code>php artisan key:generate</code>, <code>php artisan migrate --seed</code>, <code>php artisan serve</code></td><td>8000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Flags</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Flag</th><th>Values</th><th>Default</th></tr></thead>
+        <tbody>
+          <tr><td><code>--framework</code></td><td><code>next-react</code>, <code>react-vite</code>, <code>html</code>, <code>laravel</code></td><td><code>next-react</code></td></tr>
+          <tr><td><code>--theme</code></td><td>one theme name, or <code>both</code> for all five</td><td><code>both</code></td></tr>
+          <tr><td><code>--mode</code></td><td><code>light</code>, <code>dark</code>, <code>both</code></td><td><code>both</code></td></tr>
+          <tr><td><code>--locale</code></td><td><code>ar</code>, <code>en</code>, <code>both</code></td><td><code>both</code></td></tr>
+          <tr><td><code>--dir</code></td><td>project path when you do not want it beside you</td><td>project name beside you</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Examples</h2>
+    <pre><code>npx create-lawha-kit my-admin --framework=html
+npx create-lawha-kit my-admin --framework=react-vite --theme=lawha --locale=en
+npx create-lawha-kit backend --framework=laravel --dir="D:\projects\backend"</code></pre>
+
+    <h2>If the package is not found</h2>
+    <p>If <code>npx create-lawha-kit</code> says the package does not exist, the published version is not on npm yet. Use the tarball <code>create-lawha-kit-1.0.0.tgz</code> in the same folder:</p>
+    <pre><code>npm exec --yes --package=.\create-lawha-kit-1.0.0.tgz -- create-lawha-kit my-admin --framework=next-react --theme=both --locale=both</code></pre>
+  </div>
+
+  <footer>
+    <span data-lang="ar">لوحة · MIT · نفس الـAPI والمواصفة في كل الكيتات.</span>
+    <span data-lang="en">Lawha · MIT · one API and one spec across every kit.</span>
+  </footer>
+</div>
+<script>
+  var toggle = document.getElementById('lang-toggle');
+  toggle.addEventListener('click', function () {
+    var html = document.documentElement;
+    var ar = html.lang === 'ar';
+    html.lang = ar ? 'en' : 'ar';
+    html.dir = ar ? 'ltr' : 'rtl';
+    toggle.textContent = ar ? 'العربية' : 'English';
+  });
+</script>
+</body>
+</html>
